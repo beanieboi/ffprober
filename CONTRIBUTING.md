@@ -2,7 +2,7 @@
 In the spirit of [free software][free-sw], **everyone** is encouraged to help
 improve this project.
 
-[free-sw]: http://www.fsf.org/licensing/essays/free-sw.html
+[free-sw]: https://www.gnu.org/philosophy/free-sw.html
 
 Here are some ways *you* can contribute:
 
@@ -35,8 +35,8 @@ Ideally, a bug report should include a pull request with failing specs.
 4. Add, commit, and push your changes.
 5. [Submit a pull request.][pr]
 
-[fork]: http://help.github.com/fork-a-repo/
-[branch]: http://learn.github.com/p/branching.html
-[pr]: http://help.github.com/send-pull-requests/
+[fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
+[branch]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository
+[pr]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request
 
 This file was taken from https://github.com/middleman/middleman-heroku/blob/master/CONTRIBUTING.md
