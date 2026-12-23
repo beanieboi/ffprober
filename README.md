@@ -33,6 +33,8 @@ Or install it yourself as:
 
 `ffprobe` needs to be available in your `PATH` for `from_file` and `from_url`.
 
+`from_url` only accepts `http`, `https`, `rtmp`, `rtmps`, `rtsp`, `rtsps` and `ftp` URLs and raises `ArgumentError` otherwise. Use `from_file` for local files. ffprobe is run with `-protocol_whitelist` for URLs, so a remote playlist cannot pull in local files; this needs ffprobe 3.0 or newer. The URL is not otherwise restricted: if it comes from untrusted input, check the host yourself (e.g. to block internal addresses).
+
 The result gives you access to `format`, `video_streams`, `audio_streams`, `subtitle_streams`, `data_streams` and `chapters`. Attributes are read dynamically from ffprobe's JSON output and are returned as ffprobe reports them (e.g. `format.size` is a String).
 
 ## FFMPEG version
