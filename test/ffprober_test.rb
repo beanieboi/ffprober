@@ -97,22 +97,43 @@ class FfproberTest < Minitest::Test
     end
   end
 
+  # test/assets/segment.ts is a 1 second, 64x64 MPEG-2 video MPEG-TS segment (HLS
+  # only accepts .ts-style segments), generated with:
+  #   ffmpeg -f lavfi -i color=c=blue:s=64x64:r=5:d=1 -c:v mpeg2video -b:v 100k -f mpegts segment.ts
+  #
+  # ffprobe 7.x skips a refused segment and reports a placeholder video stream
+  # (width 0) instead of failing, while 9.x raises, so the assertion accepts both
+  # but requires that no real data from the local segment is returned.
   def test_url_input_does_not_follow_hls_playlist_to_local_files
     skip unless Ffprober::FfprobeVersion.valid?
 
     Dir.mktmpdir do |dir|
-      segment = File.join(assets_path, '301 extracting a ruby gem.m4v')
       File.write(File.join(dir, 'local.m3u8'), <<~M3U8)
         #EXTM3U
         #EXT-X-VERSION:3
         #EXT-X-TARGETDURATION:10
-        #EXTINF:10.0,
-        file://#{segment}
+        #EXTINF:1.0,
+        file://#{File.join(assets_path, 'segment.ts')}
         #EXT-X-ENDLIST
       M3U8
 
       with_http_server(dir) do |base_url|
-        assert_raises(Ffprober::FfprobeError) { Ffprober::Parser.from_url("#{base_url}/local.m3u8") }
+        url = "#{base_url}/local.m3u8"
+
+        # Control: with `file` allowed the segment is readable, so the check below is meaningful.
+        allowed = "#{Ffprober::Parsers::UrlParser::PROTOCOL_WHITELIST},file"
+        output = Ffprober::Ffmpeg::Exec.new.json_output(url, protocol_whitelist: allowed)
+        control_video = JSON.parse(output)['streams'].find { |stream| stream['codec_type'] == 'video' }
+
+        assert_equal 64, control_video['width']
+
+        begin
+          streams = Ffprober::Parser.from_url(url).video_streams
+        rescue Ffprober::FfprobeError
+          streams = []
+        end
+
+        assert_empty(streams.select { |stream| stream.width.to_i.positive? })
       end
     end
   end
