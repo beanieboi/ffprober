@@ -1,13 +1,10 @@
 # typed: false
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/MethodLength
-# rubocop:disable Metrics/AbcSize
 require 'test_helper'
 require 'uri'
 
 class FfproberTest < Minitest::Test
-  # rubocop:disable Minitest/MultipleAssertions
   def test_json_input
     ffprobe = Ffprober::Parser.from_json(
       File.read('test/assets/sample video.json')
@@ -29,9 +26,7 @@ class FfproberTest < Minitest::Test
 
     assert_equal 3, ffprobe.json[:streams].count # json raw access
   end
-  # rubocop:enable Minitest/MultipleAssertions
 
-  # rubocop:disable Minitest/MultipleAssertions
   def test_file_input
     skip unless Ffprober::FfprobeVersion.valid?
 
@@ -56,9 +51,7 @@ class FfproberTest < Minitest::Test
 
     assert_equal 2, ffprobe.json[:streams].count # json raw access
   end
-  # rubocop:enable Minitest/MultipleAssertions
 
-  # rubocop:disable Minitest/MultipleAssertions
   def test_url_input
     skip unless Ffprober::FfprobeVersion.valid?
 
@@ -81,7 +74,6 @@ class FfproberTest < Minitest::Test
 
     assert_equal 2, ffprobe.json[:streams].count # json raw access
   end
-  # rubocop:enable Minitest/MultipleAssertions
 
   def test_error_response
     skip unless Ffprober::FfprobeVersion.valid?
@@ -93,5 +85,3 @@ class FfproberTest < Minitest::Test
                  "Connection refused (-#{Errno::ECONNREFUSED::Errno})", err.message)
   end
 end
-# rubocop:enable Metrics/MethodLength
-# rubocop:enable Metrics/AbcSize

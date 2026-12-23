@@ -3,9 +3,7 @@
 
 module Ffprober
   class Wrapper
-    attr_reader :json
-
-    attr_reader :format
+    attr_reader :json, :format
 
     def initialize(json)
       raise FfprobeError, json[:error] if json[:error]

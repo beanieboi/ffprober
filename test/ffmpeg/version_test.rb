@@ -1,7 +1,6 @@
 # typed: true
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/MethodLength
 require 'test_helper'
 
 module Ffprober
@@ -42,4 +41,3 @@ module Ffprober
     end
   end
 end
-# rubocop:enable Metrics/MethodLength
