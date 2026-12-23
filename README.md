@@ -22,16 +22,28 @@ Or install it yourself as:
 ## Usage
 
     require 'ffprober'
+
     ffprobe = Ffprober::Parser.from_file("my_awesome_video.mp4")
-    ffprobe.size #=> 44772490
+    ffprobe.format.size #=> "44772490"
+    ffprobe.video_streams.first.codec_name #=> "h264"
+
+    # or parse a URL or JSON output you already have
+    Ffprober::Parser.from_url("https://example.com/my_awesome_video.mp4")
+    Ffprober::Parser.from_json(File.read("ffprobe_output.json"))
+
+`ffprobe` needs to be available in your `PATH` for `from_file` and `from_url`.
+
+The result gives you access to `format`, `video_streams`, `audio_streams`, `subtitle_streams`, `data_streams` and `chapters`. Attributes are read dynamically from ffprobe's JSON output and are returned as ffprobe reports them (e.g. `format.size` is a String).
 
 ## FFMPEG version
 
-tested with ffprobe version 0.9 upto 4.3.1
+ffprobe 0.9 or newer is required, `Ffprober::UnsupportedVersion` is raised for older versions. Nightly builds are accepted.
 
-according to [ffmpeg changelog](http://git.videolan.org/?p=ffmpeg.git;a=blob_plain;f=Changelog) json output was added in version 0.9
+Version detection is covered by sample `ffprobe -version` outputs from 0.10.6 up to 2.7.2 and nightly builds. The test suite itself runs in CI against the current ffmpeg release provided by apt (Ubuntu) and Homebrew (macOS).
 
-[ffprobe documentation](http://www.ffmpeg.org/ffprobe.html)
+according to the [ffmpeg changelog](https://github.com/FFmpeg/FFmpeg/blob/master/Changelog) json output was added in version 0.9
+
+[ffprobe documentation](https://www.ffmpeg.org/ffprobe.html)
 
 ## Improve FFMPEG version detection
 
@@ -47,10 +59,6 @@ Ffprober is tested under Ruby 3.0, 3.1, 3.2, 3.3, 3.4 and 4.0.
 
 [![Build Status](https://github.com/beanieboi/ffprober/workflows/Ruby/badge.svg)](https://github.com/beanieboi/ffprober/actions?query=workflow%3ARuby)
 
-[![Maintainability](https://api.codeclimate.com/v1/badges/34d393657d54b233ebbc/maintainability)](https://codeclimate.com/github/beanieboi/ffprober/maintainability)
-
-[![Test Coverage](https://api.codeclimate.com/v1/badges/34d393657d54b233ebbc/test_coverage)](https://codeclimate.com/github/beanieboi/ffprober/test_coverage)
-
 ## Contributors
 
 - Michael B. Kulik
@@ -61,7 +69,7 @@ Ffprober is tested under Ruby 3.0, 3.1, 3.2, 3.3, 3.4 and 4.0.
 
 see [CONTRIBUTING.md][contributing]
 
-[contributing]: https://github.com/beanieboi/ffprober/blob/master/CONTRIBUTING.md
+[contributing]: https://github.com/beanieboi/ffprober/blob/main/CONTRIBUTING.md
 
 ## License
 
