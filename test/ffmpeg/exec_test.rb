@@ -32,6 +32,17 @@ module Ffprober
 
         assert_equal "fake_version_output\n", exec.json_output('')
       end
+
+      def test_ffprobe_options_without_chapter_support
+        finder = FakeFinder.new
+        finder.path = fake_ffprobe_version_path
+        exec = Ffprober::Ffmpeg::Exec.new(finder)
+
+        assert_equal(
+          %w[-v quiet -print_format json -show_format -show_streams -show_error],
+          exec.ffprobe_options
+        )
+      end
     end
   end
 end
