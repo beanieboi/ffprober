@@ -13,8 +13,15 @@ jobs:
       matrix:
         os: [macos-latest, ubuntu-latest]
         ruby-version: ['3.0', '3.1', '3.2', '3.3', '3.4', '4.0', head]
+        # Experimental: single-CPU container runner (Ubuntu 24.04, ffmpeg 6.1).
+        include:
+          - os: ubuntu-slim
+            ruby-version: '3.0'
+          - os: ubuntu-slim
+            ruby-version: '4.0'
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ endsWith(matrix.ruby-version, 'head') }}
+    timeout-minutes: 15
+    continue-on-error: ${{ endsWith(matrix.ruby-version, 'head') || matrix.os == 'ubuntu-slim' }}
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Install ffmpeg (Linux)
