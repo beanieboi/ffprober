@@ -43,7 +43,7 @@ help me collecting various version outputs of fprobe/ffmpeg
 
 ## Supported Rubies
 
-Ffprober is tested under 2.4, 2.5, 2.6 and 2.7.
+Ffprober is tested under Ruby 3.0, 3.1, 3.2, 3.3, 3.4 and 4.0.
 
 [![Build Status](https://github.com/beanieboi/ffprober/workflows/Ruby/badge.svg)](https://github.com/beanieboi/ffprober/actions?query=workflow%3ARuby)
 

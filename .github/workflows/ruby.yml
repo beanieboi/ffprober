@@ -14,11 +14,19 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
-        ruby-version: [3.1, 3.2, 3.3, 3.4, 4.0]
+        ruby-version: ['3.0', '3.1', '3.2', '3.3', '3.4', '4.0', head]
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ endsWith(matrix.ruby, 'head') }}
+    continue-on-error: ${{ endsWith(matrix.ruby-version, 'head') }}
     steps:
     - uses: actions/checkout@v7
+    - name: Install ffmpeg (Linux)
+      if: runner.os == 'Linux'
+      run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+    - name: Install ffmpeg (macOS)
+      if: runner.os == 'macOS'
+      run: brew install ffmpeg
+    - name: Check ffprobe
+      run: ffprobe -version
     - name: Set up Ruby ${{ matrix.ruby-version }}
       uses: ruby/setup-ruby@v1
       with:
