@@ -9,7 +9,7 @@ end
 group :development do
   gem 'minitest'
   gem 'rake'
-  gem 'rubocop'
+  gem 'rubocop', '~> 1.93.0'
   gem 'rubocop-minitest'
   gem 'rubocop-packaging'
   gem 'rubocop-rake'
