@@ -1,9 +1,6 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'bundler'
-Bundler.setup
-
 require_relative 'ffprober/version'
 
 autoload :JSON, 'json'
