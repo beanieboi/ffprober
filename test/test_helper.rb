@@ -18,3 +18,15 @@ end
 def assets_path
   File.expand_path('assets', __dir__)
 end
+
+require 'tmpdir'
+require 'fileutils'
+
+# Runs the block with ENV['PATH'] set to +value+ (nil removes it), restoring it afterwards.
+def with_env_path(value)
+  original = ENV.fetch('PATH', nil)
+  value.nil? ? ENV.delete('PATH') : ENV['PATH'] = value
+  yield
+ensure
+  original.nil? ? ENV.delete('PATH') : ENV['PATH'] = original
+end

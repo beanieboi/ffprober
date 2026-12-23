@@ -3,8 +3,6 @@
 module Ffprober
   module Ffmpeg
     class Finder
-      SEARCH_PATHS = ENV.fetch('PATH', nil)
-
       attr_reader :executable_name
 
       def initialize
@@ -32,9 +30,15 @@ module Ffprober
       end
 
       def executable_path
-        @executable_path ||= SEARCH_PATHS.split(File::PATH_SEPARATOR).detect do |path_to_check|
+        @executable_path ||= search_paths.detect do |path_to_check|
           File.executable?(File.join(path_to_check, executable_name))
         end
+      end
+
+      private
+
+      def search_paths
+        ENV.fetch('PATH', '').split(File::PATH_SEPARATOR).reject(&:empty?)
       end
     end
   end
