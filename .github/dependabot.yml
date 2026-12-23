@@ -11,5 +11,8 @@ updates:
       interval: "weekly"
   - package-ecosystem: "bundler"
     directory: "/"
+    # Bump pinned requirements (e.g. rubocop '~> 1.93.0' -> '~> 1.94.0')
+    # instead of widening them, so new cops arrive via a reviewed PR.
+    versioning-strategy: increase
     schedule:
       interval: "weekly"
