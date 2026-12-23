@@ -1,3 +1,14 @@
+Unreleased
+==========
+
+* BREAKING: `from_url` only accepts http, https, rtmp, rtmps, rtsp, rtsps and ftp URLs and raises `ArgumentError` otherwise (`file://` URLs included, use `from_file`)
+* BREAKING: `from_url` runs ffprobe with `-protocol_whitelist`, which needs ffprobe 3.0 or newer
+* BREAKING: removed `Ffprober::Ffmpeg::Finder::SEARCH_PATHS`; `Exec#ffprobe_options` returns an Array
+* the gem no longer calls `Bundler.setup` when required
+* ffprobe is run without a shell, so its path may contain spaces or shell characters
+* `PATH` is read when looking up ffprobe; a missing `PATH` raises `NoFfprobeFound`
+* added Ruby 3.0 to CI, CI now runs the integration tests against a real ffprobe
+
 2.0 / 2025-12-26
 ==========
 
