@@ -25,13 +25,14 @@ Gem::Specification.new do |spec|
      'LICENSE',
      'README.md'
     ]
-  spec.bindir        = 'exe'
-  spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
   spec.required_ruby_version = '>= 3.0'
 
   spec.metadata = {
+    'source_code_uri' => 'https://github.com/beanieboi/ffprober/tree/main',
+    'changelog_uri' => 'https://github.com/beanieboi/ffprober/blob/main/Changes.md',
+    'bug_tracker_uri' => 'https://github.com/beanieboi/ffprober/issues',
     'rubygems_mfa_required' => 'true'
   }
 end
