@@ -6,15 +6,19 @@ plugins:
 AllCops:
   NewCops: enable
 
-Gemspec/RequiredRubyVersion:
-  Exclude:
-    - 'ffprober.gemspec'
-
 Style/Documentation:
   Enabled: false
 
-# This will mess with Sorbet signatures
-Style/AccessorGrouping:
+# Tests parse a fixture once and assert many fields; metrics cops don't fit.
+Metrics/MethodLength:
+  Exclude:
+    - 'test/**/*'
+
+Metrics/AbcSize:
+  Exclude:
+    - 'test/**/*'
+
+Minitest/MultipleAssertions:
   Enabled: false
 
 Packaging/RequireRelativeHardcodingLib:
